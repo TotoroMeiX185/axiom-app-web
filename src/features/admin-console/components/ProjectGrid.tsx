@@ -1,5 +1,3 @@
-
-
 import {
     Grid,
     Card,
@@ -14,7 +12,16 @@ import {
 import { ArrowForward } from '@mui/icons-material';
 import { colors } from '../../../theme/colors';
 
-const projects = [
+interface Project {
+    id: number;
+    title: string;
+    description: string;
+    members: number;
+    status: string;
+    tags: string[];
+}
+
+const projects: Project[] = [
     {
         id: 1,
         title: 'Quantum Analytics Core',
@@ -65,7 +72,11 @@ const projects = [
     },
 ];
 
-const ProjectCard = ({ project }: any) => (
+interface ProjectCardProps {
+    project: Project;
+}
+
+const ProjectCard = ({ project }: ProjectCardProps) => (
     <Card sx={{
         height: '100%',
         display: 'flex',

@@ -11,7 +11,7 @@ function App() {
     <ThemeProvider theme={theme}>
       <BrowserRouter>
         <Routes>
-          {/* Main Workspace Route (Existing) */}
+          {/* Main Workspace Route*/}
           <Route path="/" element={<DashboardLayout />} />
 
           {/* Admin Console Route */}
