@@ -1,5 +1,3 @@
-
-
 import {
     Grid,
     Card,
@@ -15,7 +13,15 @@ import {
 } from '@mui/icons-material';
 import { colors, withOpacity } from '../../../theme/colors';
 
-const StatCard = ({ value, label, icon: Icon, color, trend }: any) => (
+interface StatCardProps {
+    value: string;
+    label: string;
+    icon: React.ElementType;
+    color: string;
+    trend?: string;
+}
+
+const StatCard = ({ value, label, icon: Icon, color, trend }: StatCardProps) => (
     <Card sx={{ height: '100%', position: 'relative', overflow: 'hidden' }}>
         {/* Background Glow Effect */}
         <Box sx={{
@@ -95,7 +101,7 @@ export const StatsGrid = () => {
             trend: '+2%'
         },
         {
-            title: 'Revenue', // Or some other metric relevant to Enterprise Admin
+            title: 'Revenue', 
             value: '840',
             label: 'Daily Query Volume',
             icon: TrendIcon,
