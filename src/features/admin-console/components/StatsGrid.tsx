@@ -14,6 +14,7 @@ import {
 import { colors, withOpacity } from '../../../theme/colors';
 
 interface StatCardProps {
+    title: string;
     value: string;
     label: string;
     icon: React.ElementType;
@@ -101,7 +102,7 @@ export const StatsGrid = () => {
             trend: '+2%'
         },
         {
-            title: 'Revenue', 
+            title: 'Revenue',
             value: '840',
             label: 'Daily Query Volume',
             icon: TrendIcon,

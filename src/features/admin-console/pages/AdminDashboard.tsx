@@ -2,7 +2,6 @@ import { Box, Typography, Button, Container } from "@mui/material";
 import { AdminLayout } from "../layouts/AdminLayout";
 import { StatsGrid } from "../components/StatsGrid";
 import { ProjectGrid } from "../components/ProjectGrid";
-import { Add } from "@mui/icons-material";
 import { colors } from "../../../theme/colors";
 
 export const AdminDashboard = () => {

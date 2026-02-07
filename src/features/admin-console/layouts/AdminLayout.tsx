@@ -26,20 +26,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       sx={{ display: "flex", minHeight: "100vh", bgcolor: colors.surface.main }}
     >
       <CssBaseline />
-      {/* Desktop Sidebar */}
-      <Box sx={{ display: { xs: "none", sm: "block" } }}>
-        <AdminSidebar
-          open={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
-        />
-      </Box>
-      {/* Mobile Sidebar */}
-      <Box sx={{ display: { xs: "block", sm: "none" } }}>
-        <AdminSidebar
-          open={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
-        />
-      </Box>
+      <AdminSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <Box
         component="main"
         sx={{
