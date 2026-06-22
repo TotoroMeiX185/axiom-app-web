@@ -1,4 +1,3 @@
-
 import { Fragment } from 'react';
 import {
     Box,
@@ -10,8 +9,10 @@ import {
     ListItemText,
     Typography,
     Button,
-    Divider
+    Divider,
+    useMediaQuery
 } from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 import {
     Add,
     ChatBubbleOutline,
@@ -23,24 +24,14 @@ import { NAV_ITEMS } from '../data/mockData';
 
 const drawerWidth = 280;
 
-export const Sidebar = () => {
-    return (
-        <Drawer
-            variant="permanent"
-            sx={{
-                width: drawerWidth,
-                flexShrink: 0,
-                '& .MuiDrawer-paper': {
-                    width: drawerWidth,
-                    boxSizing: 'border-box',
-                    bgcolor: colors.surface.sidebar,
-                    color: colors.text.primary,
-                    borderRight: `1px solid ${colors.border.default}`,
-                },
-            }}
-        >
+// mobileOpen / onClose are now controlled by the parent layout
+// (e.g. a Topbar with a hamburger IconButton)
+export const Sidebar = ({ mobileOpen = false, onClose = () => {} }) => {
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
-
+    const drawerContent = (
+        <>
             {/* Search could go here */}
 
             <Box sx={{ p: 2 }}>
@@ -79,6 +70,7 @@ export const Sidebar = () => {
                                 <ListItem key={item.id} disablePadding>
                                     <ListItemButton
                                         selected={item.isActive}
+                                        onClick={isMobile ? onClose : undefined}
                                         sx={{
                                             borderRadius: 2,
                                             mx: 1,
@@ -114,7 +106,7 @@ export const Sidebar = () => {
 
             <List>
                 <ListItem disablePadding>
-                    <ListItemButton sx={{ borderRadius: 0 }}>
+                    <ListItemButton sx={{ borderRadius: 0 }} onClick={isMobile ? onClose : undefined}>
                         <ListItemIcon sx={{ minWidth: 40, color: colors.text.secondary }}>
                             <Settings fontSize="small" />
                         </ListItemIcon>
@@ -122,7 +114,28 @@ export const Sidebar = () => {
                     </ListItemButton>
                 </ListItem>
             </List>
+        </>
+    );
 
+    return (
+        <Drawer
+            variant={isMobile ? 'temporary' : 'permanent'}
+            open={isMobile ? mobileOpen : true}
+            onClose={onClose}
+            ModalProps={{ keepMounted: true }} // better mobile performance
+            sx={{
+                width: drawerWidth,
+                flexShrink: 0,
+                '& .MuiDrawer-paper': {
+                    width: drawerWidth,
+                    boxSizing: 'border-box',
+                    bgcolor: colors.surface.sidebar,
+                    color: colors.text.primary,
+                    borderRight: `1px solid ${colors.border.default}`,
+                },
+            }}
+        >
+            {drawerContent}
         </Drawer>
     );
 };

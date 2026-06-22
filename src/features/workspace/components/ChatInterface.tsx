@@ -1,11 +1,12 @@
 import React from 'react';
 import { Box, Paper, TextField, IconButton, Typography } from '@mui/material';
-import { Send, Notifications, AccountCircle } from '@mui/icons-material';
+import { Send, Notifications, AccountCircle, Menu as MenuIcon } from '@mui/icons-material';
 import { colors } from '../../../theme/colors';
 import { MessageBubble } from './MessageBubble';
 import { CHAT_MESSAGES } from '../data/mockData';
 
-export const ChatInterface = () => {
+// onMenuClick is passed down from the parent layout that also owns the Sidebar's open state
+export const ChatInterface = ({ onMenuClick = () => {} }) => {
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', bgcolor: colors.surface.main }}>
             {/* Header */}
@@ -17,15 +18,36 @@ export const ChatInterface = () => {
                 alignItems: 'center',
                 justifyContent: 'flex-end'
             }}>
+                {/* Hamburger - only rendered below the md breakpoint */}
+                <IconButton
+                    onClick={onMenuClick}
+                    aria-label="open sidebar"
+                    sx={{
+                        display: { xs: 'inline-flex', md: 'none' },
+                        color: colors.text.secondary,
+                        position: 'absolute',
+                        left: 8
+                    }}
+                >
+                    <MenuIcon />
+                </IconButton>
+
                 <Box sx={{
                     position: 'absolute',
                     left: '50%',
                     transform: 'translateX(-50%)',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 2
+                    gap: 2,
+                    maxWidth: { xs: 'calc(100% - 120px)', md: 'none' }
                 }}>
-                    <Typography variant="h6" sx={{ color: colors.text.primary }}>Refactoring Auth Logic</Typography>
+                    <Typography
+                        variant="h6"
+                        noWrap
+                        sx={{ color: colors.text.primary, overflow: 'hidden', textOverflow: 'ellipsis' }}
+                    >
+                        Refactoring Auth Logic
+                    </Typography>
                 </Box>
 
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -40,7 +62,7 @@ export const ChatInterface = () => {
             </Box>
 
             {/* Messages Area */}
-            <Box sx={{ flexGrow: 1, overflowY: 'auto', p: 4, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <Box sx={{ flexGrow: 1, overflowY: 'auto', p: { xs: 2, md: 4 }, display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {CHAT_MESSAGES.map((msg, index) => (
                     <React.Fragment key={msg.id}>
                         {/* Spacer for first item if needed, but standard list is fine */}
@@ -53,7 +75,7 @@ export const ChatInterface = () => {
                         />
 
                         {msg.codeBlock && (
-                            <Box sx={{ ml: 7, maxWidth: '80%' }}>
+                            <Box sx={{ ml: { xs: 2, md: 7 }, maxWidth: { xs: '95%', md: '80%' } }}>
                                 <Paper sx={{ bgcolor: '#0D1117', p: 2, borderRadius: 2, border: `1px solid ${colors.border.default}`, fontFamily: 'monospace' }}>
                                     <Box sx={{ display: 'flex', borderBottom: '1px solid #30363d', pb: 1, mb: 1, justifyContent: 'space-between' }}>
                                         <Box sx={{ display: 'flex', gap: 1 }}>
@@ -74,11 +96,11 @@ export const ChatInterface = () => {
             </Box>
 
             {/* Input Area */}
-            <Box sx={{ p: 3, pb: 4 }}>
+            <Box sx={{ p: { xs: 2, md: 3 }, pb: { xs: 3, md: 4 } }}>
                 <Paper
                     component="form"
                     sx={{
-                        p: '24px 40px',
+                        p: { xs: '12px 20px', md: '24px 40px' },
                         display: 'flex',
                         alignItems: 'center',
                         bgcolor: colors.surface.sidebar,
