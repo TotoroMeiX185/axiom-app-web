@@ -5,8 +5,12 @@ import { colors } from '../../../theme/colors';
 import { MessageBubble } from './MessageBubble';
 import { CHAT_MESSAGES } from '../data/mockData';
 
+interface ChatInterfaceProps {
+    onMenuClick: () => void;
+}
+
 // onMenuClick is passed down from the parent layout that also owns the Sidebar's open state
-export const ChatInterface = ({ onMenuClick = () => {} }) => {
+export const ChatInterface = ({ onMenuClick }: ChatInterfaceProps): JSX.Element => {
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', bgcolor: colors.surface.main }}>
             {/* Header */}
